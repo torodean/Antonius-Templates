@@ -1,0 +1,34 @@
+%%% Chapter: Timeline. Events in chronological order, one "timelineentry" each.
+\chapter{Timeline of Events}
+\thispagestyle{fancy}
+\label{chapter:timeline}
+
+\begin{timeline}
+
+  \begin{timelineentry}{January 10, 2026}{agreement}
+    The plaintiff and defendant sign a written agreement for the sale of goods
+    (see \parref{paragraph:agreement}).
+  \end{timelineentry}
+
+  \begin{timelineentry}{February 15, 2026}{deadline}
+    The contractual delivery date. The plaintiff states the goods were not
+    delivered by this date \disputed.
+  \end{timelineentry}
+
+  \begin{timelineentry}{March 4, 2026}{call}
+    The defendant calls the plaintiff to demand payment, as noted in
+    \parref{paragraph:deadline}.
+  \end{timelineentry}
+
+  \begin{timelineentry}{March 20, 2026}{demand}
+    The plaintiff sends a written demand letter. A copy is kept as
+    \exref{exhibit:demand}.
+  \end{timelineentry}
+
+\end{timeline}
+
+\begin{note}
+  To add an event, insert another \texttt{timelineentry} block in date order. To
+  make an entry referenceable, give it a name (the second argument) and cite it
+  with \texttt{\textbackslash tlref}.
+\end{note}
