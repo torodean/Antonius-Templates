@@ -1,0 +1,36 @@
+%%% Title page (the case caption). Details come from settings.tex; edit them there.
+\thispagestyle{plain}
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+
+{\LARGE\bfseries \CourtName}\\[1.2cm]
+
+% Title block, framed by two rules (classic pleading look).
+\renewcommand{\arraystretch}{1.7}
+\noindent
+\begin{tabular}{@{}c@{}}
+\rule{0.72\textwidth}{0.8pt}\\[0.5cm]
+\begin{tabular}{@{}l@{}}
+\textbf{\CaseTitle}\\
+\DocketNo\\[0.3cm]
+\DocumentTitle
+\end{tabular}\\[0.5cm]
+\rule{0.72\textwidth}{0.8pt}\\[0.5cm]
+\begin{tabular}{@{}l@{}}
+Prepared by: \Counsel\\
+Date: \today\\
+Version: \Version
+\end{tabular}
+\end{tabular}
+
+\vfill
+
+% The confidentiality / working-document notice at the bottom of the page.
+\begin{center}
+\small\itshape
+PRIVILEGED \& CONFIDENTIAL: Prepared in Anticipation of Litigation.\\
+This is a working compilation of facts, evidence, and notes; it is not a\\
+formal court filing unless labelled otherwise.
+\end{center}
+\end{titlepage}
