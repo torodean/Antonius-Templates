@@ -1,0 +1,48 @@
+%%% Appendices.
+%%% Just before the first appendix we switch the chapter numbering from
+%%% numbers (1, 2, 3) to letters (A, B, C) and rename the heading from
+%%% "Chapter" to "Appendix". From this point on each \chapter is a lettered
+%%% appendix: "Appendix A", "Appendix B", and so on. Put a \label on the
+%%% \chapter and cite it elsewhere with \appref{...} -> "Appendix A".
+%%% Add as many \chapter blocks as you need; number the items inside with the
+%%% "exhibit" environment.
+\clearpage
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\chaptername}{Appendix}
+\makeatletter
+\renewcommand{\@chapapp}{\chaptername}
+\makeatother
+
+\chapter{Exhibits}
+\label{appendix:exhibits}
+\thispagestyle{fancy}
+
+The exhibit numbers continue from the Evidence chapter, so the whole case file
+uses one consistent exhibit sequence.
+
+\begin{exhibit}[Photograph of the scene]{photo}
+  A photograph of the relevant location, taken on [date].
+  % To embed a real image, add: \includegraphics[width=0.8\textwidth]{images/photo1}
+\end{exhibit}
+
+\begin{exhibit}[Receipt]{receipt}
+  The payment receipt for [amount], dated [date].
+\end{exhibit}
+
+\chapter{Correspondence}
+\label{appendix:correspondence}
+\thispagestyle{fancy}
+
+The demand letter of March 20 and any replies, in the order they were sent.
+
+\begin{exhibit}[Demand letter, March 20]{demand_letter}
+  The full text of the demand letter. Referenced in \tlref{timeline:demand}.
+\end{exhibit}
+
+\chapter{Statutory and Case References}
+\label{appendix:statutes}
+\thispagestyle{fancy}
+
+Full text or summaries of the statutes and cases relied on. The short citation
+list lives in Chapter~\ref{chapter:references}.
