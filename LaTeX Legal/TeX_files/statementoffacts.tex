@@ -1,22 +1,57 @@
-%%% Chapter: Supporting Documents. An index of the case-file documents; the
-%%% full copies live in the appendices.
-\chapter{Supporting Documents}
+%%% Chapter: Statement of Facts, as numbered "para" paragraphs.
+\chapter{Statement of Facts}
 \thispagestyle{fancy}
-\label{chapter:supporting}
+\label{chapter:facts}
 
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Contract / agreement}: the governing document. Full copy in
-    \appref{appendix:exhibits}.
-  \item \textbf{Correspondence}: the March 20 demand letter and any replies.
-    See \appref{appendix:correspondence}.
-  \item \textbf{Photographs}: images of the scene / goods. See
-    \appref{appendix:exhibits}.
-  \item \textbf{Statutory / case law}: cited in Chapter~\ref{chapter:references}.
-\end{enumerate}
+Paragraph numbers reset per section (2.1, 2.2, ...).
 
 \begin{note}
-  Keep the supporting documents in their own source files if a section grows
-  long: create \texttt{TeX\_files/<name>.tex}, add a \texttt{\textbackslash
-  chapter}, and \texttt{\textbackslash include} it in \texttt{Legal.tex}
-  (wrapped in \texttt{\textbackslash newpage}).
+  \textbf{How to write a referencable fact:}
+  \begin{verbatim}
+  \begin{para}{phone}
+    On March 4, the defendant called to demand payment.
+  \end{para}
+  ...
+  As described in \parref{paragraph:phone}, the defendant ...
+  \end{verbatim}
 \end{note}
+
+\section{The Parties}
+\label{section:parties}
+
+\begin{para}{plaintiff}
+  The plaintiff, \textbf{Jane A. Doe}, is an individual residing in the relevant
+  jurisdiction.
+\end{para}
+
+\begin{para}{defendant}
+  The defendant, \textbf{John B. Roe}, is an individual. The relationship between
+  the parties is further described in \parref{paragraph:agreement}.
+\end{para}
+
+\section{Background}
+\label{section:background}
+
+\begin{para}{agreement}
+  The plaintiff and defendant entered into a written agreement on January 10.
+\end{para}
+
+\begin{para}{deadline}
+  Under that agreement the defendant was to deliver the goods by February 15.
+  The defendant disputes this deadline \disputed.
+\end{para}
+
+\begin{para}{delivery}
+  The plaintiff's recollection of the delivery date is drawn from memory and has
+  not yet been confirmed against the contract \unverified.
+\end{para}
+
+\section{Summary of the Dispute}
+\label{section:dispute}
+
+\begin{para}{summary}
+  The parties disagree over whether the goods were delivered on time (see
+  \parref{paragraph:deadline}) and over the amount owed. The chronology of events is set
+  out in Chapter~\ref{chapter:timeline}; the supporting documents are collected
+  in \appref{appendix:exhibits}.
+\end{para}
