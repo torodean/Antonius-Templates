@@ -1,0 +1,45 @@
+\documentclass[openany,oneside,letterpaper,11pt]{book}
+
+%%% Packages. Load order matters (hyperref is last). Trim what you don't need.
+\include{./TeX_files/packages}
+
+% Document settings: case identification, page layout, header/footer.
+% Edit the case details there.
+\include{./TeX_files/settings}
+
+% Custom environments and helper commands.
+\include{./TeX_files/definitions}
+
+\begin{document}
+
+% Front matter (roman page numbers).
+\frontmatter
+
+% Title page (the case caption).
+\include{./TeX_files/titlepage}
+
+\tableofcontents
+
+% Main matter.
+\mainmatter
+
+% Each chapter is its own file under TeX_files/; add new ones here, each
+% wrapped in \newpage.
+\include{./TeX_files/statementoffacts}
+
+\newpage
+\include{./TeX_files/timeline}
+
+\newpage
+\include{./TeX_files/evidence}
+
+\newpage
+\include{./TeX_files/supportingdocs}
+
+% References and appendices stay in the main matter (this book class does not
+% number back-matter chapters). Appendix.tex switches chapters to letters.
+\include{./TeX_files/references}
+
+\include{./TeX_files/Appendix}
+
+\end{document}
