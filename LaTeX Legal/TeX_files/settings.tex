@@ -1,0 +1,50 @@
+%%% Document settings.
+
+%% ---- Case identification --------------------------------------------------
+\newcommand{\CaseTitle}{Plaintiff Full Name \,v.\ Defendant Full Name}
+\newcommand{\CaseShort}{Plaintiff \,v.\ Defendant}
+\newcommand{\CourtName}{In the [Name of Court]}
+\newcommand{\DocketNo}{Case No.\ [enter docket number]}
+\newcommand{\Counsel}{Antonius Torode}
+\newcommand{\DocumentTitle}{Compilation of Information and Case Notes}
+\newcommand{\Version}{1.0}
+
+%% ---- Page layout ----------------------------------------------------------
+\geometry{margin=1in}
+% Block-style paragraphs: no first-line indent, a small gap between
+% paragraphs. (The parskip package in packages.tex also sets these; the
+% values here take precedence.)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip}
+% Number headings down to the subsubsection level.
+\setcounter{secnumdepth}{3}
+% Show the same number of levels in the table of contents.
+\setcounter{tocdepth}{3}
+
+%% ---- Running header: confidentiality banner --------------------------------
+% Banner on every page; the page number (of the total) sits in the footer.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{\CaseShort}}
+\fancyhead[C]{\small\scshape Privileged \& Confidential}
+\fancyhead[R]{\small\textit{Version \Version}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+
+% Chapter opening pages use the "plain" style by default; restyle them so the
+% banner and page number still appear on those pages.
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\textit{\CaseShort}}%
+  \fancyhead[C]{\small\scshape Privileged \& Confidential}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}%
+}
+
+%% ---- Heading styles (titlesec) -------------------------------------------
+\titleformat{\section}
+  {\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6\baselineskip}{0.8\baselineskip}
+\titleformat{\subsection}
+  {\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.2\baselineskip}{0.6\baselineskip}
