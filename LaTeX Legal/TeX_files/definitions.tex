@@ -1,0 +1,101 @@
+%%% Custom environments and commands for the template.
+
+%% ============================================================
+%% 1. Numbered legal paragraphs
+%% ============================================================
+%% Numbered paragraphs that reset per \section. Give a para a name and it is
+%% labelled automatically; cite it with \parref{...}.
+\newcounter{para}[section]
+\renewcommand{\thepara}{\thesection.\arabic{para}}
+
+\newcommand{\pilcrow}{¶}
+
+\newcommand{\parref}[1]{\pilcrow\ref{#1}}
+
+% Reference name; pass {} for a paragraph you do not cite.
+\newenvironment{para}[1]
+  {%
+    \par\addvspace{0.7\baselineskip}%
+    \refstepcounter{para}%
+    \ifstrempty{#1}{}{\label{paragraph:#1}}%
+    \noindent\textbf{\pilcrow\thepara}\hspace{0.6em}%
+  }
+  {\par}
+
+%% ============================================================
+%% 2. Timeline (events in chronological order)
+%% ============================================================
+%% Chronological events, one timelineentry per event, oldest first. Give an
+%% entry a name (second argument) to cite it with \tlref{...}.
+\newcounter{tlentry}
+\renewcommand{\thetlentry}{\arabic{tlentry}}
+
+\newcommand{\tlref}[1]{Timeline Event~\ref{#1}}
+
+\newenvironment{timeline}
+  {\par\addvspace{0.8\baselineskip}}
+  {\par\addvspace{0.8\baselineskip}}
+
+\newenvironment{timelineentry}[2]
+  {%
+    \par\addvspace{1.2\baselineskip}%
+    \refstepcounter{tlentry}%
+    \ifstrempty{#2}{}{\label{timeline:#2}}%
+    \noindent\textbf{\large #1}\par\nobreak%
+  }
+  {\par\addvspace{0.3\baselineskip}}
+
+%% ============================================================
+%% 3. Exhibits / supporting documents
+%% ============================================================
+%% Numbered exhibit (numbering is global). Bracketed title is optional; the
+%% name argument labels it for \exref{...}.
+\newcounter{exhibit}
+\renewcommand{\theexhibit}{\arabic{exhibit}}
+
+\newcommand{\exref}[1]{Exhibit~\ref{#1}}
+
+\newcommand{\appref}[1]{Appendix~\ref{#1}}
+
+\newenvironment{exhibit}[2][]
+  {%
+    \par\addvspace{1.2\baselineskip}%
+    \refstepcounter{exhibit}%
+    \ifstrempty{#2}{}{\label{exhibit:#2}}%
+    \noindent\textbf{Exhibit~\theexhibit}%
+    \ifstrempty{#1}{}{: #1}\par\nobreak%
+  }
+  {\par\addvspace{0.4\baselineskip}}
+
+%% ============================================================
+%% 4. References (cases, statutes, and other authorities)
+%% ============================================================
+%% Numbered reference to a case, statute, or other authority. Give it a name to
+%% cite with \refref{...}; the bracketed title is optional.
+\newcounter{reference}
+\renewcommand{\thereference}{\arabic{reference}}
+
+\newcommand{\refref}[1]{Reference~\ref{#1}}
+
+\newenvironment{reference}[2][]
+  {%
+    \par\addvspace{1.2\baselineskip}%
+    \refstepcounter{reference}%
+    \ifstrempty{#2}{}{\label{reference:#2}}%
+    \noindent\textbf{Reference~\thereference}%
+    \ifstrempty{#1}{}{: #1}\par\nobreak%
+  }
+  {\par\addvspace{0.4\baselineskip}}
+
+%% ============================================================
+%% 5. Helper boxes and inline flags
+%% ============================================================
+%% Grey box for notes and open questions; not part of the formal document.
+\newenvironment{note}
+  {\begin{mdframed}[linewidth=1pt, linecolor=gray!60, backgroundcolor=gray!8,
+                    innertopmargin=6pt, innerbottommargin=6pt]}
+  {\end{mdframed}}
+
+%% Inline markers to flag a statement that is disputed or not yet verified.
+\newcommand{\disputed}{\textcolor{red!70!black}{\textbf{[disputed]}}}
+\newcommand{\unverified}{\textcolor{orange!80!black}{\textbf{[unverified]}}}
