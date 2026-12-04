@@ -1,0 +1,41 @@
+%%% Packages. Load order matters; hyperref is last. Trim what you don't need.
+
+% UTF-8 input (so ¶, §, and the like can be typed directly).
+\usepackage[utf8]{inputenc}
+
+\usepackage[top=1in, bottom=1in, left=1in, right=1in]{geometry}
+
+% Fine control over section/subsection heading style (see settings.tex).
+\usepackage{titlesec}
+
+% No first-line indent, a gap between paragraphs (settings.tex sets the spacing).
+\usepackage{parskip}
+
+% Colours (banner, note boxes, flags).
+\usepackage{xcolor}
+
+% \ifstrempty, used by the auto-label environments in definitions.tex.
+\usepackage{xstring}
+
+% "Page X of Y" in the footer.
+\usepackage{lastpage}
+
+% Running headers/footers (the confidentiality banner).
+\usepackage{fancyhdr}
+
+% Figures and captions.
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+% Lists (enumitem supplies the leftmargin=* option).
+\usepackage{enumerate}
+\usepackage{enumitem}
+
+% Grey note boxes.
+\usepackage{mdframed}
+
+\usepackage{lipsum}
+
+% Loaded last so it can hook the cross-reference commands above.
+\usepackage[unicode]{hyperref}
